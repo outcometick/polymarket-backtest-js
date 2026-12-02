@@ -16,7 +16,7 @@ Python 版：[polymarket-backtest](https://github.com/outcometick/polymarket-bac
 ```bash
 npm i -g outcometick             # Node 24：ot 命令行、策略 SDK、数据客户端
 ot init my-strategy --template favourite-near-close --lang nodejs
-curl -L https://github.com/outcometick/polymarket-tick-data-samples/releases/latest/download/polymarket-data-samples.tar.gz | tar xz
+curl -L https://github.com/outcometick/polymarket-data-samples/releases/latest/download/polymarket-data-samples.tar.gz | tar xz
 ot check my-strategy             # 和托管队列完全相同的校验器
 ot run my-strategy --data ./polymarket-data-samples
 ```
@@ -159,7 +159,7 @@ ot run ./my-strategy --data ./my-polymarket-data
 
 - 数据归档：[Polymarket 与 Predict.fun 加密涨跌市场的逐笔归档](https://outcometick.com/zh)：盘口快照与增量、成交、
   最优买卖价、市场元数据，以及市场结算所用的 Chainlink 价格流，按天发布。`ot run --data` 可以直接读下载好的某一天。
-  免费样本在 [GitHub](https://github.com/outcometick/polymarket-tick-data-samples)、Kaggle 和 Hugging Face 上也有。
+  免费样本在 [GitHub](https://github.com/outcometick/polymarket-data-samples)、Kaggle 和 Hugging Face 上也有。
 - 托管回测：[outcometick.com/zh/backtest](https://outcometick.com/zh/backtest)：网页编辑器或 `ot submit`，在我们的机器上用最近几周的数据跑，
   无需下载数据；按扫描的市场日计费，没有产出报告的运行不收费。
 - 结算审计：[逐个市场](https://outcometick.com/zh/polymarket-settlement-audit)用归档的 Chainlink 流重算结算结果，并与平台结果对比。

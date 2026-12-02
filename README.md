@@ -19,7 +19,7 @@ trading, and the markouts to see whether the fills were worth having.
 ```bash
 npm i -g outcometick             # Node 24: the ot CLI, the strategy SDK and the data client
 ot init my-strategy --template favourite-near-close --lang nodejs
-curl -L https://github.com/outcometick/polymarket-tick-data-samples/releases/latest/download/polymarket-data-samples.tar.gz | tar xz
+curl -L https://github.com/outcometick/polymarket-data-samples/releases/latest/download/polymarket-data-samples.tar.gz | tar xz
 ot check my-strategy             # the exact validator the hosted queue runs
 ot run my-strategy --data ./polymarket-data-samples
 ```
@@ -196,7 +196,7 @@ approximation from Chainlink's 1 Hz stream, with its measured error
 - **The data behind it.** A [tick-level archive of Polymarket and Predict.fun](https://outcometick.com) crypto
   Up/Down markets: order-book snapshots and deltas, trades, best bid/ask, market metadata, and the Chainlink
   streams the markets settle on, published daily. `ot run --data` reads a downloaded day directly. The free sample
-  is also on [GitHub](https://github.com/outcometick/polymarket-tick-data-samples), Kaggle and Hugging Face.
+  is also on [GitHub](https://github.com/outcometick/polymarket-data-samples), Kaggle and Hugging Face.
 - **The hosted backtester.** [outcometick.com/backtest](https://outcometick.com/backtest): a browser editor or
   `ot submit`, recent weeks on our machines with nothing to download — paid per market-day scanned, and a run
   that produces no report costs nothing.
