@@ -157,12 +157,13 @@ ot run ./my-strategy --data ./my-polymarket-data
 
 ## outcometick.com 上还有什么
 
-- 数据归档：[Polymarket 与 Predict.fun 加密涨跌市场的逐笔归档](https://outcometick.com/zh)：盘口快照与增量、成交、
-  最优买卖价、市场元数据，以及市场结算所用的 Chainlink 价格流，按天发布。`ot run --data` 可以直接读下载好的某一天。
+- 数据归档：覆盖两个平台的加密涨跌市场，按天发布。[Polymarket 历史数据](https://outcometick.com/zh/polymarket-historical-data)
+  包含盘口快照与增量、成交和最优买卖价，[Predict.fun 历史数据](https://outcometick.com/zh/predict-fun-data)提供盘口快照；
+  两个平台的归档均提供市场元数据和结算所用的价格流。`ot run --data` 可以直接读下载好的某一天。
   免费样本在 [GitHub](https://github.com/outcometick/polymarket-data-samples)、Kaggle 和 Hugging Face 上也有。
 - 托管回测：[outcometick.com/zh/backtest](https://outcometick.com/zh/backtest)：网页编辑器或 `ot submit`，在我们的机器上用最近几周的数据跑，
   无需下载数据；按扫描的市场日计费，没有产出报告的运行不收费。
-- 结算审计：[逐个市场](https://outcometick.com/zh/polymarket-settlement-audit)用归档的 Chainlink 流重算结算结果，并与平台结果对比。
+- 结算审计：[Polymarket 结算审计](https://outcometick.com/zh/polymarket-settlement-audit)用归档的 Chainlink 价格重算输赢，并与平台公布的结果核对。
 
 ## 社区
 

@@ -21,7 +21,7 @@ import { SDK_VERSION, BacktestRejection } from '../api/lib/backtest-contract.mjs
 /** Protocol revisions this server speaks; the first is offered when the client's is unknown. */
 export const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 
-const INSTRUCTIONS = `outcometick: historical tick data for Polymarket and Predict.fun crypto up/down markets, and a hosted backtester.
+const INSTRUCTIONS = `outcometick: historical tick data for Polymarket, Predict.fun and Kalshi crypto prediction markets, and a hosted backtester (Polymarket and Predict.fun).
 Full documentation in one plain-text file: https://outcometick.com/llms-full.txt
 Data tools need OT_KEY (a data subscription key); smart_days and smart_download need OT_SMART_KEY (a smart-money key); backtest run tools need OT_BACKTEST_KEY. Public tools need none.
 This server cannot submit a backtest — that spends credits. Use \`ot submit\` yourself after the user agrees to the quote.`;
@@ -115,8 +115,8 @@ export const TOOLS = [
       type: 'object',
       properties: {
         date: DAY, from: DAY, to: DAY,
-        venue: LIST('polymarket | predict'),
-        dataset: LIST('e.g. prices, twap60s, book, markets, last_trade_price, klines, orderbook'),
+        venue: LIST('polymarket | predict | kalshi (a key reaches only the venue it was bought for)'),
+        dataset: LIST('e.g. prices, twap60s, book, markets, last_trade_price, klines, orderbook, trades'),
         asset: LIST('Base symbol, e.g. BTC'),
         interval: LIST('e.g. 5m, 15m, 1m, or "none" for period-less files'),
         format: { type: 'string', enum: ['gz', 'parquet'], description: 'parquet lists the Parquet copy of each file (same rows, already typed); default gz, the archive files' },

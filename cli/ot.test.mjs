@@ -179,6 +179,52 @@ test('ot run refuses a data root that is not an archive', async () => {
   }
 });
 
+test('ot run refuses on_trade on predict, as the queue does', async () => {
+  const dir = await fixture({
+    'outcometick.json': JSON.stringify({
+      schema: 1, language: 'nodejs@24', entry: 'strategy.mjs:T',
+      hooks: ['on_market_open', 'on_trade'], datasets: ['settlement', 'book', 'trades'],
+    }),
+    'strategy.mjs': 'import { Strategy } from "outcometick";\n'
+      + 'export default class T extends Strategy { onMarketOpen() {} onTrade() { return null; } }\n',
+  });
+  // The refusal comes before any data is read, so one recognisable predict path is
+  // archive enough. (The fixture builder is monorepo-only: this test ships in the
+  // npm mirror.)
+  const archive = await fixture({ 'data/predict-fun/markets/predict-markets-2026-09-08.jsonl.gz': '' });
+  try {
+    const { code, stderr } = await ot(['run', dir, '--data', archive, '--venue', 'predict']);
+    assert.equal(code, 1);
+    assert.match(stderr, /E_COVERAGE[\s\S]*Predict\.fun trades are not supported in backtests yet/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+    await rm(archive, { recursive: true, force: true });
+  }
+});
+
+test('ot check --venue predict refuses on_trade; without --venue it passes as before', async () => {
+  const dir = await fixture({
+    'outcometick.json': JSON.stringify({
+      schema: 1, language: 'nodejs@24', entry: 'strategy.mjs:T',
+      hooks: ['on_market_open', 'on_trade'], datasets: ['settlement', 'book', 'trades'],
+    }),
+    'strategy.mjs': 'import { Strategy } from "outcometick";\n'
+      + 'export default class T extends Strategy { onMarketOpen() {} onTrade() { return null; } }\n',
+  });
+  try {
+    const refused = await ot(['check', dir, '--venue', 'predict', '--json']);
+    assert.equal(refused.code, 1);
+    const body = JSON.parse(refused.stdout);
+    assert.equal(body.ok, false);
+    assert.equal(body.code, 'E_COVERAGE');
+    assert.equal((await ot(['check', dir, '--venue', 'Predict', '--json'])).code, 1, 'venue is case-insensitive, as in the API');
+    assert.equal((await ot(['check', dir, '--venue', 'polymarket', '--json'])).code, 0);
+    assert.equal((await ot(['check', dir, '--json'])).code, 0);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
 test('ot run requires --data rather than guessing at one', async () => {
   const dir = await fixture({ 'outcometick.json': PY_MANIFEST, 'strategy.py': PY_OK });
   try {

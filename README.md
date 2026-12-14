@@ -193,15 +193,16 @@ approximation from Chainlink's 1 Hz stream, with its measured error
 
 ## On outcometick.com
 
-- **The data behind it.** A [tick-level archive of Polymarket and Predict.fun](https://outcometick.com) crypto
-  Up/Down markets: order-book snapshots and deltas, trades, best bid/ask, market metadata, and the Chainlink
-  streams the markets settle on, published daily. `ot run --data` reads a downloaded day directly. The free sample
+- **The data behind it.** The archive covers crypto Up/Down markets on both venues, published daily.
+  [Polymarket historical data](https://outcometick.com/polymarket-historical-data) includes order-book snapshots
+  and deltas, trades and best bid/ask; [Predict.fun historical data](https://outcometick.com/predict-fun-data)
+  includes order-book snapshots. Both include market metadata and the price streams the markets settle on. `ot run --data` reads a downloaded day directly. The free sample
   is also on [GitHub](https://github.com/outcometick/polymarket-data-samples), Kaggle and Hugging Face.
 - **The hosted backtester.** [outcometick.com/backtest](https://outcometick.com/backtest): a browser editor or
   `ot submit`, recent weeks on our machines with nothing to download — paid per market-day scanned, and a run
   that produces no report costs nothing.
-- **Settlement audit.** [Market by market](https://outcometick.com/polymarket-settlement-audit), the outcome
-  recomputed from the archived Chainlink stream and compared with the venue's.
+- **Settlement audit.** The [Polymarket settlement audit](https://outcometick.com/polymarket-settlement-audit)
+  compares outcomes recomputed from archived Chainlink prices with the venue's published results.
 - 中文站：[outcometick.com/zh](https://outcometick.com/zh)
 
 ## Community
